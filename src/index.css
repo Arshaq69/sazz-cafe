@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-cream: #FFFAF7;
+  --color-sand: #F6EDE4;
+  --color-biscuit: #EFDACC;
+  --color-espresso: #2B1A12;
+  --color-roast: #6E5649;
+  --color-terracotta: #C1643B;
+  --color-terracotta-dark: #A6512B;
+}
+
+:root {
+  --animate-slide-in-curve: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-slide-in-duration: 0.9s;
+  --animate-slide-in-distance: 40px;
+  --header-curve: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --header-speed: 0.4s;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFFAF7;
+    color: #2B1A12;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes draw-stroke {
+  from {
+    stroke-dashoffset: 600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+.animate-draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: draw-stroke 1.6s var(--animate-slide-in-curve) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  .animate-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

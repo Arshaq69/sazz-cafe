@@ -1,0 +1,6 @@
+{
+  "name": "Sazz Cafe — Specialty Coffee & All-Day Kitchen",
+  "description": "Warm, sunlit specialty coffee house and all-day kitchen in Chennai, open daily from 6:00 AM to 11:30 PM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
